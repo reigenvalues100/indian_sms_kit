@@ -1,0 +1,280 @@
+{
+  "version": "2.0",
+  "description": "Entity-name classification rules. Patterns are case-insensitive regexes matched with word boundaries. Categories are evaluated in 'priority' order; first match wins. Entities that match nothing stay 'Unknown' (most DLT entities are small businesses and individuals with no sector signal in the name). Priority matters: financial categories are evaluated before Government/Utility so that e.g. employee co-operative credit societies are not mislabelled.",
+  "priority": [
+    "Insurance",
+    "Bank",
+    "Fintech",
+    "NBFC",
+    "Government",
+    "Telecom",
+    "Fuel",
+    "Utility",
+    "Shopping"
+  ],
+  "categories": {
+    "Government": {
+      "flags": [
+        "is_government"
+      ],
+      "is_financial": false,
+      "patterns": [
+        "GOVERNMENT",
+        "GOVT",
+        "MINISTRY",
+        "MUNICIPAL(?:ITY)?",
+        "MUNICIPAL CORPORATION",
+        "NAGAR (?:PALIKA|NIGAM|PANCHAYAT)",
+        "GRAM PANCHAYAT",
+        "NIC",
+        "NATIONAL INFORMATICS",
+        "INCOME TAX",
+        "EPFO",
+        "UIDAI",
+        "NREGA",
+        "INDIAN RAILWAYS?",
+        "IRCTC",
+        "POLICE",
+        "COLLECTORATE",
+        "DISTRICT (?:COLLECTOR|ADMINISTRATION)",
+        "STATE ELECTION",
+        "ELECTION COMMISSION",
+        "REVENUE DEPARTMENT",
+        "DEPARTMENT OF"
+      ]
+    },
+    "Insurance": {
+      "flags": [
+        "is_insurance"
+      ],
+      "is_financial": true,
+      "patterns": [
+        "INSURANCE",
+        "ASSURANCE",
+        "LIFE INSURANCE",
+        "LIC OF INDIA",
+        "LIFE INSURANCE CORPORATION",
+        "ALLIANZ",
+        "STAR HEALTH",
+        "NIVA BUPA",
+        "CARE HEALTH",
+        "ACKO",
+        "DIGIT GENERAL"
+      ]
+    },
+    "Bank": {
+      "flags": [
+        "is_bank"
+      ],
+      "is_financial": true,
+      "patterns": [
+        "BANK",
+        "BANKING",
+        "STATE BANK OF INDIA",
+        "SBI",
+        "HDFC",
+        "ICICI",
+        "AXIS BANK",
+        "KOTAK MAHINDRA",
+        "IDBI",
+        "IDFC FIRST",
+        "INDUSIND",
+        "YES BANK",
+        "SMALL FINANCE BANK"
+      ]
+    },
+    "Fintech": {
+      "flags": [
+        "is_fintech"
+      ],
+      "is_financial": true,
+      "patterns": [
+        "PAYMENTS?",
+        "PAYTM",
+        "ONE97",
+        "PHONEPE",
+        "RAZORPAY",
+        "CASHFREE",
+        "PAYU",
+        "BILLDESK",
+        "MOBIKWIK",
+        "FREECHARGE",
+        "WALLET",
+        "NPCI",
+        "BHARAT BILL",
+        "CRED",
+        "GROWW",
+        "ZERODHA",
+        "UPSTOX",
+        "ANGEL ONE",
+        "STOCK ?BROKING",
+        "SECURITIES",
+        "MUTUAL FUND",
+        "AMC"
+      ]
+    },
+    "NBFC": {
+      "flags": [
+        "is_nbfc"
+      ],
+      "is_financial": true,
+      "patterns": [
+        "NBFC",
+        "FINANCE",
+        "FINANCIAL",
+        "FINSERV",
+        "FINCORP",
+        "FINVEST",
+        "MICRO ?FIN(?:ANCE)?",
+        "HOUSING FINANCE",
+        "LOANS?",
+        "LENDING",
+        "CREDIT",
+        "NIDHI",
+        "CHIT FUNDS?",
+        "LEASING",
+        "MUTHOOT",
+        "MANAPPURAM",
+        "BAJAJ FIN",
+        "TATA CAPITAL",
+        "CAPITAL FIRST",
+        "HOME FIRST",
+        "PAT ?SANSTHA",
+        "PATPEDHI",
+        "PATH ?SANSTHA",
+        "CO-?OP(?:ERATIVE)? CREDIT",
+        "CREDIT (?:CO-?OP(?:ERATIVE)? )?SOCIET(?:Y|IES)",
+        "SAHAKARI (?:SANSTHA|SOCIETY)",
+        "THRIFT"
+      ]
+    },
+    "Telecom": {
+      "flags": [
+        "is_telecom"
+      ],
+      "is_financial": false,
+      "patterns": [
+        "AIRTEL",
+        "BHARTI",
+        "JIO",
+        "RELIANCE JIO",
+        "VODAFONE",
+        "VODAFONE IDEA",
+        "BSNL",
+        "MTNL",
+        "TELECOM(?:MUNICATIONS?)?",
+        "TELESERVICES",
+        "CELLULAR",
+        "BROADBAND",
+        "TATA TELE"
+      ]
+    },
+    "Fuel": {
+      "flags": [
+        "is_fuel"
+      ],
+      "is_financial": false,
+      "patterns": [
+        "BPCL",
+        "HPCL",
+        "IOCL",
+        "INDIAN OIL",
+        "BHARAT PETROLEUM",
+        "HINDUSTAN PETROLEUM",
+        "PETROLEUM",
+        "PETROL",
+        "PETROCHEMICALS?",
+        "FUELS?",
+        "LPG",
+        "OIL (?:AND|&) (?:NATURAL )?GAS",
+        "ONGC",
+        "GAIL"
+      ]
+    },
+    "Utility": {
+      "flags": [
+        "is_utility"
+      ],
+      "is_financial": false,
+      "patterns": [
+        "ELECTRICITY",
+        "POWER (?:DISTRIBUTION|CORPORATION|SUPPLY|GRID|TRANSMISSION)",
+        "VIDYUT",
+        "BIJLI",
+        "DISCOM",
+        "WATER (?:SUPPLY|BOARD|WORKS)",
+        "JAL BOARD",
+        "JAL NIGAM",
+        "GAS (?:DISTRIBUTION|AUTHORITY|LIMITED)",
+        "NTPC",
+        "MAHANAGAR GAS",
+        "INDRAPRASTHA GAS",
+        "ADANI ELECTRICITY",
+        "TORRENT POWER",
+        "TATA POWER",
+        "BESCOM",
+        "MSEDCL"
+      ]
+    },
+    "Shopping": {
+      "flags": [
+        "is_shopping"
+      ],
+      "is_financial": false,
+      "patterns": [
+        "FLIPKART",
+        "AMAZON",
+        "MYNTRA",
+        "MEESHO",
+        "NYKAA",
+        "AJIO",
+        "SNAPDEAL",
+        "ECOMMERCE",
+        "E-COMMERCE",
+        "BIGBASKET",
+        "BLINKIT",
+        "ZOMATO",
+        "SWIGGY",
+        "RELIANCE RETAIL",
+        "AVENUE SUPERMARTS",
+        "DMART",
+        "BIGBAZAAR"
+      ]
+    }
+  },
+  "false_positive_guards": {
+    "description": "If an entity name matches any of these, the Bank/NBFC match is discarded (e.g. a bank *branch* is fine, but 'BANKA' family names and 'CREDIT' in unrelated names are not).",
+    "Bank": [
+      "BANKA",
+      "BANKER",
+      "BANKE",
+      "BANKS? AND",
+      "RIVER ?BANK",
+      "BLOOD BANK",
+      "EYE BANK",
+      "FOOD ?BANK",
+      "SEED BANK",
+      "BANK OF TECHNOLOGY"
+    ],
+    "Insurance": [
+      "INSURANCE (?:AGENT|ADVISOR|POINT|SERVICES? ONLY)"
+    ],
+    "Fintech": [
+      "CREDITOR",
+      "AMC (?:PUBLIC|SCHOOL)"
+    ],
+    "Government": [
+      "^NIC$"
+    ]
+  },
+  "entity_aliases": {
+    "HDFC-BANK": "HDFC Bank Limited",
+    "HDFC BANK": "HDFC Bank Limited",
+    "HDFCBANK": "HDFC Bank Limited",
+    "SBI": "State Bank Of India",
+    "ICICI-BANK": "ICICI Bank Limited",
+    "ICICI BANK": "ICICI Bank Limited",
+    "AXIS-BANK": "Axis Bank Limited",
+    "AXIS BANK": "Axis Bank Limited"
+  }
+}

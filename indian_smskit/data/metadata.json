@@ -1,0 +1,20 @@
+{
+  "version": "2026-12-15",
+  "rows": 732877,
+  "sha256": "1bfa311dcd5efab95a077436733c0cd85847b7d1e3d87b51f586ed93201cd250",
+  "source": "BSNL DLT header list",
+  "source_file": "headers_2026-08-06.parquet",
+  "categories": {
+    "Unknown": 692752,
+    "NBFC": 19971,
+    "Bank": 6341,
+    "Telecom": 4195,
+    "Government": 3214,
+    "Fintech": 2102,
+    "Insurance": 1833,
+    "Shopping": 1406,
+    "Fuel": 742,
+    "Utility": 321
+  },
+  "classification_rules": "2.0"
+}

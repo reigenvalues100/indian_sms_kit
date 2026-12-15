@@ -1,0 +1,68 @@
+{
+  "version": "2.0",
+  "description": "Validation rules for data quality checks",
+  "row_count": {
+    "min": 500000,
+    "max": 800000,
+    "description": "Expected row count range for full BSNL dataset"
+  },
+  "required_columns": [
+    "s_no",
+    "header",
+    "entity_name",
+    "purpose"
+  ],
+  "critical_columns": [
+    "header",
+    "entity_name"
+  ],
+  "checks": {
+    "duplicates": {
+      "enabled": true,
+      "column": "header",
+      "max_allowed": 0,
+      "description": "Check for duplicate headers (max 10 allowed)"
+    },
+    "nulls": {
+      "enabled": true,
+      "critical_columns": [
+        "header",
+        "entity_name"
+      ],
+      "max_allowed": 0,
+      "description": "No nulls allowed in critical columns"
+    },
+    "category_validity": {
+      "enabled": true,
+      "valid_categories": [
+        "Bank",
+        "NBFC",
+        "Fintech",
+        "Insurance",
+        "Government",
+        "Telecom",
+        "Fuel",
+        "Utility",
+        "Shopping",
+        "Unknown"
+      ],
+      "description": "Category must be from valid list"
+    },
+    "header_format": {
+      "enabled": true,
+      "pattern": "^[A-Za-z0-9&_\\-]{3,12}$",
+      "description": "DLT headers are case-sensitive, 3-12 chars (observed 3-9)."
+    },
+    "encoding": {
+      "enabled": true,
+      "encoding": "utf-8",
+      "description": "All text must be UTF-8 encoded"
+    }
+  },
+  "thresholds": {
+    "warning_duplicate_rate": 0.001,
+    "error_duplicate_rate": 0.01,
+    "warning_null_rate": 0.001,
+    "error_null_rate": 0.01
+  }
+}

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indian-smskit"
+dynamic = ["version"]
+description = "Map Indian SMS sender IDs (TRAI DLT headers) to registered entities, categories and fintech flags. Offline-first."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Anup Rajbongshi"}]
+keywords = ["sms", "dlt", "trai", "sender-id", "fintech", "india", "enrichment"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+]
+dependencies = [
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "numpy>=1.24",
+    "requests>=2.31",
+    "rapidfuzz>=3.0",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+dev = ["pytest>=7", "pytest-cov>=4", "httpx>=0.27", "ruff>=0.4", "fastapi>=0.110", "uvicorn>=0.27"]
+
+[project.scripts]
+smskit = "indian_smskit.cli:main"
+
+[tool.setuptools]
+packages = ["indian_smskit"]
+
+[tool.setuptools.dynamic]
+version = {attr = "indian_smskit.__version__.__version__"}
+
+[tool.setuptools.package-data]
+indian_smskit = ["data/*.parquet", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["indian_smskit", "backend", "api"]

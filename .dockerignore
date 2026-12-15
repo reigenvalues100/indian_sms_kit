@@ -1,0 +1,9 @@
+venv
+archive
+datasets
+reference_files
+pdf_file
+tests
+docs
+.git
+__pycache__

@@ -1,0 +1,14 @@
+# Runtime (SDK) -- see pyproject.toml for the authoritative list
+pandas>=2.0
+pyarrow>=14.0
+numpy>=1.24
+requests>=2.31
+rapidfuzz>=3.0
+
+# API
+fastapi>=0.110
+uvicorn>=0.27
+
+# Backend pipeline only
+pdfplumber>=0.10
+beautifulsoup4>=4.12

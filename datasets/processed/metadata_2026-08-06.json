@@ -1,0 +1,10 @@
+{
+  "version": "2026-08-06",
+  "rows": 732877,
+  "hash": "42fea11f11bc62b0",
+  "categories": 9,
+  "source": "BSNL DLT Portal",
+  "processing": "batch_mode",
+  "batch_size": 1000,
+  "file": "DLT_HEADERS_02-08-2026.pdf"
+}
