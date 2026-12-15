@@ -79,4 +79,8 @@ pytest --cov=indian_smskit --cov=backend.classify --cov=api
 python -m backend.rebuild_dataset      # re-classify the existing parquet without re-parsing PDFs
 ```
 
-MIT licensed. Data originates from the public BSNL UCC DLT header list; check its terms before redistributing.
+## Data source and licence
+
+Code: MIT (see `LICENSE`). The dataset is derived from the public DLT header list published on the BSNL UCC portal; the `category` and flag columns are produced by this project's own rules. The registry contains business and individual registrant names exactly as registered. It is evidence that a sender ID is *registered*, not that the sender is trustworthy or that a category is correct. If you are listed and want an entry reviewed, open an issue.
+
+Contributing: see `CONTRIBUTING.md`. Security reports: see `SECURITY.md`.
